@@ -1,0 +1,5 @@
+React and JavaScript SVG logos: Simple Icons
+Source: https://github.com/simple-icons/simple-icons/tree/develop/icons
+Brand colors: React #61DAFB, JavaScript #F7DF1E.
+Simple Icons license: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+Figma uses the existing portfolio asset. Design systems uses the existing custom SVG illustration because it represents a discipline rather than a brand.
