@@ -1,0 +1,54 @@
+/* Shared glass for the desktop/mobile header and both bottom navigation pills.
+   Change --nav-glass-bg in these two theme blocks to recolor all of them. */
+:root {
+  --nav-glass-bg: rgba(27, 49, 39, 0.8);
+  --nav-glass-border: rgba(210, 239, 219, 0.18);
+  --nav-glass-filter: blur(24px) saturate(150%);
+  --nav-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 22px rgba(0, 0, 0, 0.18);
+  --nav-selected-bg: rgba(42, 78, 58, 0.86);
+}
+[data-theme="light"] {
+  --nav-glass-bg: rgba(237, 245, 239, 0.86);
+  --nav-glass-border: rgba(100, 130, 111, 0.24);
+  --nav-selected-bg: rgba(209, 229, 215, 0.9);
+}
+
+/* A single material rule: no separate top/bottom background overrides. */
+.topnav .topnav-inner,
+.tabbar.drag-tabs .tab-pill,
+.tabbar.drag-tabs .tab-more {
+  background: var(--nav-glass-bg) !important;
+  border-color: var(--nav-glass-border) !important;
+  box-shadow: var(--nav-glass-shadow) !important;
+  -webkit-backdrop-filter: var(--nav-glass-filter) !important;
+  backdrop-filter: var(--nav-glass-filter) !important;
+}
+/* A named transition on the parent would block the bottom pills' backdrop blur. */
+.tabbar.drag-tabs {
+  view-transition-name: none;
+}
+.tabbar.drag-tabs .tab-more {
+  gap: 0;
+  padding: 0;
+}
+.tabbar.drag-tabs .tab-more > .svg-icon {
+  width: 23px;
+  height: 23px;
+}
+.tabbar.drag-tabs .tab-more.active,
+.tabbar.drag-tabs .tab-more.open,
+[data-theme="light"] .tabbar.drag-tabs .tab-more.active,
+[data-theme="light"] .tabbar.drag-tabs .tab-more.open {
+  background: var(--nav-selected-bg) !important;
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root {
+    --nav-glass-bg: rgba(27, 49, 39, 0.95);
+  }
+  [data-theme="light"] {
+    --nav-glass-bg: rgba(237, 245, 239, 0.96);
+  }
+}

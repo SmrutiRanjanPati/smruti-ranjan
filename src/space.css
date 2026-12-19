@@ -1,0 +1,445 @@
+/* Immersive 404: one edge-to-edge scene, independent of the content height. */
+* {
+  box-sizing: border-box;
+}
+
+html.not-found-page {
+  color-scheme: dark;
+  background: #040c13;
+}
+
+body.not-found-page {
+  margin: 0;
+  background: #040c13;
+  color: #f5f8f4;
+  font-family: var(--font-body);
+}
+
+body.not-found-page a {
+  color: inherit;
+}
+
+.space-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 48px 24px;
+  overflow: hidden;
+  text-align: center;
+  background: #040c13;
+}
+
+.space-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: url("../assets/404-space.webp");
+  background-size: cover;
+  background-position: center;
+  animation: scene-drift 24s ease-in-out infinite alternate;
+  transform-origin: 75% 65%;
+}
+
+.space-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #020a1255, #020a1270 45%, #020a1215),
+    linear-gradient(180deg, #020a1255, transparent 70%);
+  pointer-events: none;
+}
+
+.star-layer {
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#c7edff 1px, transparent 1.5px);
+  background-size:
+    147px 139px,
+    211px 187px;
+  background-position:
+    15px 22px,
+    72px 51px;
+  animation: stars-drift 25s ease-in-out infinite alternate;
+}
+
+.lost-copy {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 2px 12px #000a;
+}
+
+.lost-copy::before {
+  content: "";
+  position: absolute;
+  inset: -50px -70px;
+  z-index: -1;
+  background: radial-gradient(ellipse, #020a1280, transparent 72%);
+  pointer-events: none;
+}
+
+.coordinates {
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  color: #e0ecea;
+  margin: 0 0 22px;
+}
+
+h1 {
+  margin: 0;
+  line-height: 0.9;
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  font: 800 clamp(110px, 12vw, 180px)/0.9 var(--font-heading);
+  letter-spacing: -9px;
+  color: #f3f5f2;
+  text-shadow:
+    3px 0 #a7d6c7,
+    -3px 0 #ba93b5;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: #daafd4;
+  clip-path: inset(32% 0 54%);
+  animation: glitch-line 7s steps(1, end) infinite;
+}
+
+.glitch::after {
+  color: #a1d7bf;
+  clip-path: inset(65% 0 23%);
+  animation: glitch-line 9s steps(1, end) infinite reverse;
+}
+
+.lost-message {
+  font-family: var(--font-handwriting);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  max-width: 510px;
+  margin: 24px 0 27px;
+  text-wrap: balance;
+  color: #f4f8f3;
+}
+
+.recovery-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 45px;
+  padding: 12px 19px;
+  border: 1px solid #eefce575;
+  border-radius: 99px;
+  background: #0a1b24b8;
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px #ffffff20,
+    0 5px 20px #0002;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.home-button:hover {
+  background: #294f46d9;
+  transform: translateY(-2px);
+}
+
+.home-button svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  fill: currentColor;
+}
+
+.resume-button {
+  background: #365a3abf;
+}
+
+.work-recovery {
+  font-size: 12px;
+  color: #f2f8f5;
+  margin-top: 21px;
+  text-underline-offset: 4px;
+}
+
+.space-note {
+  font: 500 23px/1.5 var(--font-handwriting);
+  color: #f5f8f1;
+  margin: 25px 0 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 10px #000;
+}
+
+.space-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  right: 20px;
+  margin: 0;
+  text-align: center;
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  line-height: 1.6;
+  color: #e4efeb;
+  text-shadow: 0 2px 8px #000;
+}
+
+:focus-visible {
+  outline: 2px solid #d0eea9;
+  outline-offset: 5px;
+}
+
+@keyframes scene-drift {
+  to {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes stars-drift {
+  to {
+    transform: translate(10px, -10px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes glitch-line {
+  0%,
+  5%,
+  10%,
+  100% {
+    transform: translateX(0);
+  }
+
+  6% {
+    transform: translateX(-5px);
+  }
+
+  8% {
+    transform: translateX(4px);
+  }
+}
+
+/* Tablets retain a full-height background, framed around the astronaut. */
+@media (max-width: 1000px) {
+  .space-scene {
+    background-position: 72% center;
+  }
+
+  .space-card::before {
+    background: linear-gradient(180deg, #020a12b3, #020a1270 60%, #020a121a);
+  }
+
+  .lost-copy {
+    max-width: 650px;
+  }
+
+  .glitch {
+    font-size: 140px;
+  }
+}
+
+/* Portrait phones: copy sits higher; the astronaut remains in the lower scene. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .space-card {
+    place-items: start center;
+    padding: clamp(30px, 7svh, 70px) 22px 35px;
+  }
+
+  .space-scene {
+    background-position: 84% bottom;
+    animation: none;
+  }
+
+  .space-card::before {
+    background: linear-gradient(
+      180deg,
+      #020a12e0 0%,
+      #020a12b5 37%,
+      #020a1255 65%,
+      #020a120d 100%
+    );
+  }
+
+  .lost-copy {
+    max-width: 370px;
+  }
+
+  .lost-copy::before {
+    display: none;
+  }
+
+  .coordinates {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .glitch {
+    font-size: 112px;
+  }
+
+  .lost-message {
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 18px 0 22px;
+  }
+
+  .recovery-actions {
+    gap: 9px;
+    flex-direction: column;
+  }
+
+  .home-button {
+    width: 100%;
+    max-width: 260px;
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .work-recovery {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  .space-note {
+    font-size: 21px;
+    margin-top: 20px;
+    max-width: 290px;
+  }
+
+  .space-footer {
+    display: none;
+  }
+}
+
+/* Short landscape screens must fit controls without clipping. */
+@media (max-height: 600px) and (orientation: landscape) {
+  .space-card {
+    padding: 25px 20px;
+  }
+
+  .coordinates {
+    margin-bottom: 10px;
+    font-size: 7px;
+  }
+
+  .glitch {
+    font-size: 90px;
+  }
+
+  .lost-message {
+    font-size: 22px;
+    margin: 13px 0 16px;
+  }
+
+  .recovery-actions {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .home-button {
+    min-height: 39px;
+    font-size: 10px;
+    padding: 9px 14px;
+  }
+
+  .work-recovery {
+    margin-top: 13px;
+  }
+
+  .space-note {
+    font-size: 20px;
+    margin-top: 13px;
+  }
+
+  .space-footer {
+    display: none;
+  }
+
+  .space-scene {
+    background-position: 65% center;
+  }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .space-card {
+    padding: 28px 16px;
+  }
+
+  .glitch {
+    font-size: 96px;
+  }
+
+  .lost-message {
+    font-size: 21px;
+  }
+
+  .space-note {
+    font-size: 19px;
+  }
+
+  .home-button {
+    min-height: 39px;
+  }
+
+  .space-scene {
+    background-position: 86% bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body[data-motion="off"] *,
+body[data-motion="off"] *::before,
+body[data-motion="off"] *::after {
+  animation: none !important;
+}

@@ -1,0 +1,873 @@
+/* =====================================================================
+   SMRUTI RANJAN - PORTFOLIO
+   Liquid Glass design system
+   Translucent, blurred, light-refracting surfaces over a living
+   colour field. Token names are kept stable so the cursor
+   and the case-study pages keep working.
+   ===================================================================== */
+
+/* ============ TOKENS ============ */
+:root {
+  /* base + legacy-compatible tokens */
+  --void: #020306;
+  --surface: #090b10;
+  --surface-2: rgba(255, 255, 255, 0.035);
+  --surface-3: rgba(255, 255, 255, 0.065);
+  --surface-4: rgba(95, 209, 142, 0.16);
+  --text: #f5f5f7;
+  --text-muted: rgba(245, 245, 247, 0.74);
+  --text-faint: rgba(245, 245, 247, 0.52);
+
+  /* accents (Apple system hues) */
+  --violet: #15803d;
+  /* primary accent - dark green (fills, buttons) */
+  --violet-soft: rgba(21, 128, 61, 0.22);
+  --eyebrow-color: #d0ffce;
+  --page-eyebrow: #003315bd;
+  --green-soft: rgba(95, 209, 142, 0.14);
+  --cyan: #5fd18e;
+  /* green used for icons / text accents */
+  --amber: #ff9f0a;
+  --pink: #ff375f;
+  --purple: #bf5af2;
+  --accent-ink: #ffffff;
+
+  /* glass material */
+  --glass-bg: rgba(255, 255, 255, 0.032);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.01) 45%, rgba(255, 255, 255, 0.03));
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --glass-edge: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 -1px 0 rgba(255, 255, 255, 0.02) inset,
+    0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5);
+  --glass-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 10px 28px -10px rgba(0, 0, 0, 0.8);
+  --blur: blur(28px) saturate(180%);
+  --blur-sm: blur(16px) saturate(160%);
+  --scrim: rgba(0, 0, 0, 0.66);
+
+  --orb-opacity: 0.62;
+
+
+
+
+
+  --wrap: 1080px;
+  /* page width; grows on large screens (see pages.css) */
+  --radius-xl: 34px;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+
+  --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --shadow-sm: var(--glass-shadow-sm);
+  --shadow-md: var(--glass-shadow);
+
+  color-scheme: dark;
+}
+
+/* ============ LIGHT THEME ============ */
+[data-theme="light"] {
+  --void: #e8edfb;
+  --surface: #ffffff;
+  --surface-2: rgba(255, 255, 255, 0.5);
+  --surface-3: rgba(255, 255, 255, 0.72);
+  --surface-4: rgba(181, 255, 159, 0.404);
+  --text: #1d1d1f;
+  --text-muted: rgba(29, 29, 31, 0.74);
+  --text-faint: rgba(29, 29, 31, 0.52);
+
+  --violet: #0b6b36;
+  --violet-soft: rgba(21, 128, 61, 0.22);
+  --eyebrow-color: #d0ffce;
+  --page-eyebrow: #003315bd;
+  --green-soft: rgba(11, 107, 54, 0.1);
+  --cyan: #0b6b36;
+  --amber: #d9630a;
+  --pink: #d70a3c;
+  --purple: #8e3fc4;
+
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-bg-hover: rgba(255, 255, 255, 0.68);
+  --glass-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.3));
+  --border: rgba(255, 255, 255, 0.65);
+  --border-strong: rgba(29, 29, 31, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 -1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 24px 50px -16px rgba(60, 80, 140, 0.28), 0 2px 6px rgba(60, 80, 140, 0.08);
+  --glass-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 24px -10px rgba(60, 80, 140, 0.28);
+  --scrim: rgba(20, 24, 40, 0.35);
+  --orb-opacity: 0.55;
+
+  color-scheme: light;
+}
+
+/* ============ BASE ============ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease), color 0.3s var(--ease);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.022em;
+}
+
+p {
+  margin: 0;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+section {
+  scroll-margin-top: 110px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============ GLASS MATERIAL (shared) ============ */
+.card,
+.topnav-inner,
+.tabbar,
+.work-tile {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* specular sheen - the "liquid" highlight along the top-left edge */
+.card::before,
+.topnav-inner::before,
+.tabbar::before,
+.work-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-tint);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  opacity: 0.55;
+}
+
+.card>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+  .card,
+  .topnav-inner,
+  .tabbar,
+  .work-tile {
+    background: var(--surface);
+  }
+}
+
+/* ============ CURSOR ============ */
+
+/* ============ TOP NAV (floating glass capsule) ============ */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 14px 16px 0;
+}
+
+.topnav-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 8px 8px 8px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition: box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+/* ---- frosted glass when the page is scrolled ---- */
+.topnav-inner {
+  /* a little resting tint so the capsule reads as glass even at the top */
+  background: rgba(255, 255, 255, 0.05);
+  transition:
+    box-shadow 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    -webkit-backdrop-filter 0.3s var(--ease),
+    backdrop-filter 0.3s var(--ease);
+}
+
+.topnav.scrolled .topnav-inner {
+  background: rgba(14, 18, 24, 0.55);
+  -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.08);
+  backdrop-filter: blur(36px) saturate(200%) brightness(1.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -14px rgba(0, 0, 0, 0.7),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .topnav-inner {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="light"] .topnav.scrolled .topnav-inner {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(36px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(36px) saturate(190%) brightness(1.04);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 18px 40px -14px rgba(60, 80, 140, 0.32),
+    0 2px 6px rgba(60, 80, 140, 0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 25px;
+  display: grid;
+  place-items: center;
+  background: var(--violet);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 6px 16px rgba(21, 128, 61, 0.4);
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--glass-bg-hover);
+  }
+}
+
+.nav-links a.active {
+  color: var(--text);
+  background: var(--surface-4);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+}
+
+.nav-cta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), box-shadow 0.25s var(--ease), background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-solid {
+  color: var(--accent-ink);
+  background: var(--violet);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 12px -4px rgba(21, 128, 61, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.btn-outline {
+  color: var(--text);
+  background: var(--glass-bg);
+  border-color: var(--border-strong);
+  -webkit-backdrop-filter: var(--blur-sm);
+  backdrop-filter: var(--blur-sm);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-edge);
+  }
+}
+
+.btn:active {
+  transform: scale(0.96) !important;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============ THEME TOGGLE ============ */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, transform 0.4s var(--spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    color: var(--text);
+    background: var(--glass-bg-hover);
+  }
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+/* ============ LAYOUT ============ */
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 24px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ CARDS ============ */
+.card {
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  transition: transform 0.15s linear, background 0.3s, border-color 0.3s;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--violet);
+  display: inline-block;
+  flex: none;
+}
+
+/* reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+/* blocks already on screen when the page opens appear at once (no fade-in = no "loading" look) */
+.reveal.instant {
+  transition: none !important;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============ HERO / PROFILE ============ */
+
+/* banner image (original) */
+
+/* ============ ABOUT ============ */
+
+.tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+  color: var(--text);
+}
+
+/* ============ ACHIEVEMENTS (compact, all visible) ============ */
+
+.ach-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+}
+
+/* ============ EXPERIENCE ============ */
+.exp-item {
+  display: flex;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.exp-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.exp-logo {
+  flex: none;
+  padding: 7px;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  object-fit: contain;
+}
+
+.exp-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.exp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exp-head h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.exp-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.exp-company {
+  font-size: 14px;
+  margin: 4px 0 12px;
+  color: var(--text-muted);
+}
+
+.exp-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+  line-height: 1.55;
+}
+
+.exp-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: 0.8;
+}
+
+/* ============ WORK GRID ============ */
+
+.work-tile {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--glass-bg);
+  transition: transform 0.3s var(--spring), background 0.25s, box-shadow 0.3s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-tile:hover {
+    background: var(--glass-bg-hover);
+    transform: translateY(-4px);
+  }
+}
+
+.work-tile:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* ============ PAGINATION ============ */
+
+/* ============ SKILLS ============ */
+
+.pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--glass-edge) inset;
+  -webkit-backdrop-filter: var(--blur-sm);
+  backdrop-filter: var(--blur-sm);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.3s var(--spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background: var(--glass-bg-hover);
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+
+.pill i {
+  font-size: 0.85em;
+  color: var(--cyan);
+}
+
+/* ============ CERTIFICATIONS / EDUCATION ============ */
+
+/* ============ SIDEBAR ============ */
+
+/* ============ FOOTER ============ */
+.site-footer {
+  margin-top: 24px;
+  padding: 28px 8px 10px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.footer-tag {
+  font-size: 15px;
+  margin-top: 12px;
+  max-width: 300px;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ============ CASE STUDY PAGES ============ */
+
+/* ============ GALLERY + LIGHTBOX ============ */
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============ CASE STUDY TABS ============ */
+
+/* timeline */
+
+/* paired / chip / grid components (inner glass, no extra blur) */
+
+/* accordion (kept for future use) */
+
+/* ============ MORE CASE STUDIES CAROUSEL ============ */
+
+/* ============ MOBILE TAB BAR (floating glass capsule) ============ */
+.tabbar {
+  display: none;
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 14px;
+  right: 14px;
+  z-index: 200;
+  border-radius: 999px;
+  padding: 6px;
+  justify-content: space-around;
+}
+
+.tab-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 12px;
+  min-width: 58px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.25s var(--ease);
+}
+
+.tab-item i,
+.tab-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-item.active {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab-item:hover {
+    color: var(--text);
+    background: var(--surface-3);
+  }
+}
+
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 860px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .tabbar {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 12px 12px 110px;
+  }
+
+  .topnav {
+    padding: 10px 12px 0;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .nav-cta .btn {
+    padding: 8px 14px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-cta .btn {
+    display: none;
+  }
+}
+
+
+/* ============ PAGE CHANGES: native view transitions ============
+   The browser keeps a snapshot of the old page, loads the new one, then cross-fades.
+   Header and tab bar have their own names, so they stay put instead of blinking.
+   Browsers without support simply switch pages instantly (no flicker either way). */
+@view-transition {
+  navigation: auto;
+}
+
+/* name sits on the element that owns the blur, so .topnav is not a backdrop root */
+.topnav-inner {
+  view-transition-name: topnav;
+}
+
+.tabbar {
+  view-transition-name: tabbar;
+}
+
+::view-transition-old(root) {
+  animation: vtOut 0.18s ease both;
+}
+
+::view-transition-new(root) {
+  animation: vtIn 0.32s var(--ease) both;
+}
+
+@keyframes vtOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vtIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* the water cursor stays exactly where it is */
+::view-transition-group(wcursor) {
+  animation: none;
+}
+
+::view-transition-old(wcursor) {
+  display: none;
+}
+
+::view-transition-new(wcursor) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

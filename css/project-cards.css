@@ -1,0 +1,667 @@
+/* Reference card treatment, shared by the homepage and full project listing.
+   Artwork fills the card; a frosted information panel overlaps its lower half. */
+.selected-project-grid {
+  gap: 22px;
+  align-items: stretch
+}
+
+.selected-project-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.23;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .74);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 22px -10px rgba(31, 48, 39, .23), inset 0 1px 0 #fff;
+  isolation: isolate;
+}
+
+.selected-project-card>.mini-interface {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 76%;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+.selected-project-card .mini-topbar {
+  height: 27px;
+  padding: 0 10px
+}
+
+.selected-project-card .mini-topbar>b {
+  font-size: 7px
+}
+
+.selected-project-card .mini-shell {
+  height: calc(100% - 27px)
+}
+
+.selected-project-card .mini-main {
+  padding: 12px
+}
+
+.selected-project-card .mini-heading {
+  font-size: 8px
+}
+
+.selected-project-card .mini-stats {
+  margin: 10px 0
+}
+
+.selected-project-card .mini-bottom {
+  height: 48px
+}
+
+.selected-card-copy {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 17px 17px 13px;
+  min-height: 46%;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .9);
+  background: linear-gradient(115deg, rgba(255, 255, 255, .82), rgba(245, 245, 242, .62));
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 -4px 18px -12px rgba(255, 255, 255, .7);
+  color: #17231b;
+}
+
+.selected-card-copy h3 {
+  font-size: clamp(15px, 1.45vw, 20px);
+  line-height: 1.2;
+  letter-spacing: -.55px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  min-height: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere
+}
+
+.selected-card-copy>p {
+  font-size: clamp(11px, 1.1vw, 15px);
+  line-height: 1.3;
+  color: #47554b;
+  margin: 0
+}
+
+.selected-card-bottom {
+  margin-top: 13px;
+  min-height: 34px;
+  gap: 8px
+}
+
+.project-card-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0
+}
+
+.project-card-pills .project-type {
+  font-size: 9px;
+  line-height: 1.2;
+  padding: 4px 7px;
+  background: rgba(255, 255, 255, .73);
+  color: #425047;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 99px;
+  font-weight: 400;
+  box-shadow: 0 2px 6px #253e2909
+}
+
+.pill-divider {
+  font-size: 14px;
+  color: #536052
+}
+
+.selected-project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 17px 27px -12px #1f30274d
+}
+
+.selected-project-card:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px
+}
+
+[data-theme="light"] .selected-project-card {
+  background: #e4eae3
+}
+
+html:not([data-theme="light"]) .selected-card-copy {
+  background: linear-gradient(320deg, #162e25ed, #172a2363);
+  border-top-color: #ffffff40;
+  color: #f4f6ef;
+}
+
+html:not([data-theme="light"]) .selected-card-copy>p {
+  color: #c4d0c6
+}
+
+html:not([data-theme="light"]) .project-card-pills .project-type {
+  background: #ffffff15;
+  border-color: #ffffff20;
+  color: #e2e9df
+}
+
+html:not([data-theme="light"]) .pill-divider {
+  color: #c4d0c6
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .selected-card-copy {
+    background: #f3f5eff5
+  }
+
+  html:not([data-theme="light"]) .selected-card-copy {
+    background: #192f27f5
+  }
+}
+
+@media(max-width:1000px) {
+  .selected-project-grid {
+    gap: 16px
+  }
+
+  .selected-project-card {
+    aspect-ratio: 1.1;
+    border-radius: 21px
+  }
+
+  .selected-card-copy {
+    padding: 14px 13px 11px
+  }
+
+  .selected-card-copy h3 {
+    font-size: 16px
+  }
+
+  .selected-card-copy>p {
+    font-size: 12px
+  }
+
+  .project-card-pills .project-type {
+    font-size: 8px;
+    padding: 4px 6px
+  }
+
+  .selected-card-bottom {
+    margin-top: 11px
+  }
+}
+
+@media(max-width:700px) {
+  .selected-project-card {
+    aspect-ratio: 1.15
+  }
+
+  .selected-card-copy h3 {
+    font-size: 17px
+  }
+
+  .selected-card-copy>p {
+    font-size: 12px
+  }
+}
+
+@media(max-width:480px) {
+  .selected-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px
+  }
+
+  .selected-project-card {
+    aspect-ratio: 1.23;
+    border-radius: 24px
+  }
+
+  .selected-card-copy {
+    min-height: 46%;
+    padding: 20px 19px 15px;
+    border-radius: 22px 22px 0 0
+  }
+
+  .selected-card-copy h3 {
+    font-size: 22px;
+    letter-spacing: -.7px;
+    margin-bottom: 6px
+  }
+
+  .selected-card-copy>p {
+    font-size: 16px
+  }
+
+  .selected-card-bottom {
+    margin-top: 15px;
+    min-height: 39px
+  }
+
+  .project-card-pills .project-type {
+    font-size: 11px;
+    padding: 5px 8px
+  }
+
+  .project-card-pills {
+    gap: 5px
+  }
+
+  .selected-project-card .mini-topbar {
+    height: 28px;
+    padding: 0 10px;
+    gap: 15px
+  }
+
+  .selected-project-card .mini-topbar>b {
+    font-size: 8px
+  }
+
+  .selected-project-card .mini-topbar>span {
+    font-size: 5px
+  }
+
+  .selected-project-card .mini-nav {
+    width: 30px;
+    padding: 13px 7px;
+    gap: 13px
+  }
+
+  .selected-project-card .mini-main {
+    padding: 12px
+  }
+
+  .selected-project-card .mini-heading {
+    font-size: 10px
+  }
+
+  .selected-project-card .mini-heading small {
+    font-size: 5px
+  }
+
+  .selected-project-card .mini-stats {
+    gap: 6px;
+    margin: 11px 0
+  }
+
+  .selected-project-card .mini-stats>span {
+    padding: 7px
+  }
+
+  .selected-project-card .mini-stats small {
+    font-size: 5px
+  }
+
+  .selected-project-card .mini-stats b {
+    font-size: 14px
+  }
+
+  .selected-project-card .mini-bottom {
+    height: 50px
+  }
+
+  .selected-project-card .mini-components {
+    font-size: 5px;
+    padding: 7px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .selected-project-card:hover {
+    transform: none
+  }
+}
+
+.impact-project-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #1d513cee;
+  color: #fff;
+  border: 1px solid #ffffff70;
+  font-size: 9px;
+  line-height: 1.3;
+  font-weight: 500;
+  box-shadow: 0 3px 10px #122c2520;
+  backdrop-filter: blur(8px)
+}
+
+@media(max-width:480px) {
+  .impact-project-tag {
+    top: 13px;
+    left: 13px;
+    font-size: 10px
+  }
+}
+
+/* Compact borderless cards across both project listings. */
+.selected-project-card {
+  border: 0;
+  box-shadow: 0 10px 22px -12px #18342630;
+  aspect-ratio: 1.34
+}
+
+.selected-card-copy {
+  border-top: 0;
+  box-shadow: none;
+  padding: 15px 15px 12px
+}
+
+.selected-card-copy h3 {
+  font-size: clamp(14px, 1.25vw, 18px)
+}
+
+.selected-card-copy>p {
+  font-size: 12px
+}
+
+.selected-card-bottom {
+  margin-top: 10px;
+  min-height: 30px
+}
+
+@media(min-width:701px) {
+
+  main.all-work-page {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding-top: 24px;
+    padding-bottom: 0;
+    display: flex;
+    overflow: hidden
+  }
+
+  .all-work-page .selected-projects {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding-top: 0;
+    align-items: stretch;
+    overflow: hidden
+  }
+
+  .all-work-page .projects-intro {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    overflow: hidden;
+    padding-top: 12px
+  }
+
+  .all-work-page .projects-display {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding: 4px 4px 30px
+  }
+
+  .all-work-page .projects-display::-webkit-scrollbar {
+    display: none
+  }
+
+  .all-work-page .selected-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+    gap: 20px
+  }
+}
+
+@media(min-width:701px) and (max-height:760px) {
+  main.all-work-page {
+    padding-top: 16px
+  }
+
+  .all-work-page .projects-intro h1 {
+    font-size: 30px;
+    margin-bottom: 14px
+  }
+
+  .all-work-page .projects-intro .handwritten {
+    font-size: 22px;
+    margin-bottom: 12px
+  }
+
+  .all-work-page .project-filters {
+    margin: 16px 0
+  }
+
+  .all-work-page .explore-note {
+    display: none
+  }
+}
+
+@media(min-width:701px) and (max-height:520px) {
+  .all-work-page .projects-intro h1 {
+    font-size: 23px
+  }
+
+  .all-work-page .projects-intro>p {
+    display: none
+  }
+}
+
+@media(max-width:700px) {
+  .selected-project-card {
+    aspect-ratio: 1.3
+  }
+
+  .selected-card-copy h3 {
+    font-size: 16px
+  }
+}
+
+@media(max-width:480px) {
+  .selected-project-card {
+    aspect-ratio: 1.3
+  }
+
+  .selected-card-copy {
+    padding: 17px 17px 13px
+  }
+
+  .selected-card-copy h3 {
+    font-size: 20px
+  }
+
+  .selected-card-copy>p {
+    font-size: 14px
+  }
+}
+
+/* Shared footer remains visible below the independently scrolling gallery. */
+@media(min-width:701px) {
+  main.all-work-page {
+    flex-direction: column
+  }
+
+  .all-work-page .selected-projects {
+    flex: 1 1 0;
+    min-height: 0
+  }
+
+  .all-work-page .site-footer {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px 0 !important
+  }
+
+  .all-work-page .site-footer .footer-copy {
+    margin-top: 12px
+  }
+}
+
+/* Let wheel/touch scrolling continue to the shared footer at the list's end. */
+@media(min-width:701px) {
+
+  main.all-work-page {
+    display: block;
+    overflow: visible;
+    min-height: 0
+  }
+
+  .all-work-page .selected-projects {
+    height: calc(100dvh - 125px);
+    min-height: 0;
+    flex: none
+  }
+
+  .all-work-page .projects-display {
+    overscroll-behavior-y: auto;
+    overscroll-behavior-x: contain
+  }
+
+  .all-work-page .site-footer {
+    margin-top: 30px;
+    padding: 30px 0 !important
+  }
+}
+
+/* End the document at the footer; contain any overflow from the gallery shell. */
+@media(min-width:701px) {
+
+  main.all-work-page {
+    overflow: clip;
+    padding-bottom: 0;
+    margin-bottom: 0
+  }
+
+  .all-work-page .selected-projects {
+    overflow: hidden
+  }
+
+  .all-work-page .projects-display {
+    box-sizing: border-box;
+    max-height: 100%;
+    overscroll-behavior-y: auto
+  }
+
+  .all-work-page .site-footer {
+    margin-bottom: 0;
+    padding-bottom: 24px !important
+  }
+
+  .all-work-page .site-footer .footer-copy {
+    margin-bottom: 0
+  }
+}
+/* Match case-study scrolling: normal document flow and a sticky companion. */
+@media(min-width:701px){
+  main.all-work-page{display:block;height:auto;min-height:0;overflow:visible;padding-bottom:0}
+  .all-work-page .selected-projects{height:auto;min-height:0;overflow:visible;align-items:start;flex:none}
+  .all-work-page .projects-intro{position:sticky;top:110px;align-self:start;max-height:calc(100dvh - 130px);overflow-y:auto;scrollbar-width:none;padding-top:0}
+  .all-work-page .projects-intro::-webkit-scrollbar{display:none}
+  .all-work-page .projects-display{height:auto;max-height:none;min-height:0;overflow:visible;overscroll-behavior:auto;padding:4px 4px 20px}
+  .all-work-page .site-footer{display:block;margin-top:35px;padding:30px 0!important}
+}
+@media(max-width:700px){.all-work-page .projects-intro{position:static;max-height:none;overflow:visible}.all-work-page .projects-display{height:auto;overflow:visible}}
+
+/* Work introduction uses the same compact sticky panel as case-study metadata. */
+@media(min-width:701px){
+  .all-work-page .projects-intro{
+    position:sticky;top:110px;align-self:start;
+    height:auto;max-height:none;overflow:visible;
+    padding:25px 24px;
+    border:1px solid var(--border);border-radius:24px;
+    background:var(--glass-bg);box-shadow:var(--glass-shadow-sm);
+  }
+  .all-work-page .projects-intro .handwritten{font-size:22px;line-height:1.5;margin-bottom:22px}
+  .all-work-page .projects-intro h1{font-size:29px;line-height:1.15;letter-spacing:-.9px;margin:0 0 20px}
+  .all-work-page .projects-intro>p{display:block;font-size:12px;line-height:1.8;max-width:none;margin:0 0 21px}
+  .all-work-page .project-filters{gap:6px;margin:0 0 22px}
+  .all-work-page .project-filters button{font-size:9px;padding:7px 10px;min-height:32px}
+  .all-work-page .all-projects{display:flex;width:100%;min-height:44px;justify-content:center;padding:11px 15px;font-size:11px;gap:16px}
+  .all-work-page .explore-note{display:none}
+  .all-work-page .projects-display{padding-top:0}
+}
+@media(min-width:701px) and (max-height:650px){
+ .all-work-page .projects-intro{top:95px;padding:20px}
+ .all-work-page .projects-intro .handwritten{font-size:20px;margin-bottom:15px}
+ .all-work-page .projects-intro h1{font-size:25px;margin-bottom:15px}
+ .all-work-page .projects-intro>p{font-size:11px;line-height:1.7;margin-bottom:16px}
+ .all-work-page .project-filters{margin-bottom:17px}
+}
+@media(max-width:700px){
+ .all-work-page .projects-intro{position:static;padding:0;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;max-height:none}
+}
+
+.work-sidebar{min-width:0}
+.work-sidebar-robot{display:block;width:130px;height:180px;object-fit:contain;margin:22px auto 0;filter:drop-shadow(0 10px 12px #14302420)}
+@media(min-width:701px){.work-sidebar{position:sticky;top:110px;align-self:start}.all-work-page .work-sidebar .projects-intro{position:static;top:auto}.all-work-page .work-sidebar-robot{max-height:clamp(90px,20vh,180px)}}
+@media(min-width:701px) and (max-height:650px){.work-sidebar{top:95px}.work-sidebar-robot{width:85px;height:105px;margin-top:14px}}
+@media(max-width:700px){.work-sidebar-robot{display:none}}
+
+/* A larger responsive companion beneath the sticky project introduction. */
+.work-mascot{position:relative;text-align:center;padding-top:16px}
+.work-mascot-note{display:block;font:italic 18px/1.45 var(--font-handwriting);color:var(--cyan);transform:rotate(-5deg);margin:3px auto 0;width:fit-content}
+.work-mascot-note>span{display:inline-block;font-size:24px}
+.work-mascot-spark{position:absolute;left:15%;top:22%;font-size:30px;color:var(--cyan);opacity:.7}
+@media(min-width:701px){
+ .all-work-page .work-sidebar-robot{width:clamp(150px,16vw,240px);height:clamp(160px,27vh,300px);max-height:none;margin:0 auto;object-fit:contain}
+}
+@media(min-width:701px) and (max-height:800px){
+ .work-mascot{padding-top:12px}
+ .all-work-page .work-sidebar-robot{width:clamp(140px,15vw,200px);height:clamp(130px,23vh,205px)}
+ .work-mascot-note{font-size:15px;line-height:1.4}
+}
+@media(min-width:701px) and (max-height:650px){
+ .all-work-page .work-sidebar-robot{width:125px;height:130px}
+ .work-mascot-note{font-size:13px}.work-mascot-spark{font-size:22px}
+}
+@media(min-width:701px) and (max-height:540px){.work-mascot{display:none}}
+@media(max-width:700px){.work-mascot{display:none}}
+
+/* Compact project cards on tablets and phones. Desktop styling is unchanged. */
+@media(min-width:601px) and (max-width:1024px){
+ .selected-project-grid{gap:14px}
+ .selected-project-card{aspect-ratio:1.42;border-radius:18px}
+ .selected-card-copy{min-height:43%;padding:12px 13px 10px;border-radius:16px 16px 0 0}
+ .selected-card-copy h3{font-size:14px;line-height:1.15;letter-spacing:-.3px;margin-bottom:4px}
+ .selected-card-copy>p{font-size:10px;line-height:1.2}
+ .selected-card-bottom{margin-top:8px;min-height:25px}
+ .project-card-pills .project-type{font-size:8px;padding:3px 6px;line-height:1.15}
+ .impact-project-tag{top:9px;left:9px;font-size:8px;padding:4px 8px}
+ .all-work-page .selected-project-grid{gap:14px}
+}
+@media(max-width:600px){
+ .selected-project-grid{gap:15px}
+ .selected-project-card{aspect-ratio:1.55;border-radius:19px}
+ .selected-card-copy{min-height:42%;padding:12px 14px 10px;border-radius:17px 17px 0 0}
+ .selected-card-copy h3{font-size:16px;line-height:1.15;letter-spacing:-.4px;margin:0 0 4px;min-height:0}
+ .selected-card-copy>p{font-size:11px;line-height:1.2;margin:0}
+ .selected-card-bottom{margin-top:8px;min-height:25px;gap:7px}
+ .project-card-pills{gap:3px}
+ .project-card-pills .project-type{font-size:9px;padding:3px 6px;line-height:1.15}
+ .impact-project-tag{top:9px;left:10px;font-size:8px;line-height:1.2;padding:4px 8px}
+ .selected-card-bottom>.action-icon{width:13px;height:13px;flex-basis:13px}
+}
+@media(max-width:360px){
+ .selected-project-card{aspect-ratio:1.45}
+ .selected-card-copy{padding:10px 12px 9px}
+ .selected-card-copy h3{font-size:14px;line-height:1.15}
+ .selected-card-copy>p{font-size:10px}
+ .project-card-pills .project-type{font-size:8px}
+ .selected-project-grid{gap:12px}
+}
+
+@media(min-width:601px) and (max-width:1024px){.explore-note{display:none}}
+
+/* Safari fallback: absolute-positioned card artwork must not collapse its link. */
+.selected-project-card{min-height:235px}
+@media(min-width:601px) and (max-width:1024px){.selected-project-card{min-height:185px}}
+@media(max-width:600px){.selected-project-card{min-height:215px}}
+@media(max-width:360px){.selected-project-card{min-height:190px}}
+@supports not (aspect-ratio:1/1){.selected-project-card{height:260px}}

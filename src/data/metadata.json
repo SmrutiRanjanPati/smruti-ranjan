@@ -1,0 +1,30 @@
+{
+  "home": {
+    "title": "Smruti Ranjan - UX/UI Product Designer",
+    "description": "Smruti Ranjan Pati - UX/UI Product Designer specializing in enterprise dashboards, design systems and data-driven interfaces."
+  },
+  "work": {
+    "title": "Work - Smruti Ranjan",
+    "description": "Case studies by Smruti Ranjan Pati: enterprise UX, dashboards, design systems and data visualization."
+  },
+  "about": {
+    "title": "About & Skills - Smruti Ranjan",
+    "description": "About Smruti Ranjan Pati: skills, experience, approach, achievements, certifications and education."
+  },
+  "career": {
+    "title": "Career - Smruti Ranjan",
+    "description": "Career of Smruti Ranjan Pati: Digitus Business Solution, Ideagensys and Trueadapt."
+  },
+  "contact": {
+    "title": "Contact - Smruti Ranjan",
+    "description": "Get in touch with Smruti Ranjan Pati: email, LinkedIn, GitHub, phone and resume."
+  },
+  "lab": {
+    "title": "Design Lab - Smruti Ranjan",
+    "description": "Personal visual explorations by Smruti Ranjan Pati: Formula 1, cinematic worlds, posters and design experiments."
+  },
+  "notFound": {
+    "title": "404 · A little lost in space — Smruti Ranjan",
+    "description": "This page could not be found. Explore Smruti Ranjan Pati’s UX/UI portfolio or get in touch."
+  }
+}

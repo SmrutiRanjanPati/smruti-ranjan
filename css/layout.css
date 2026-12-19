@@ -1,0 +1,55 @@
+/* Shared page geometry. Loaded last so each screen uses the same container. */
+:root{--page-max:1280px;--page-gutter:32px;--wrap:var(--page-max)}
+html{scrollbar-gutter:stable}
+body>.topnav{padding-inline:var(--page-gutter)}
+body>.topnav .topnav-inner{width:100%;max-width:var(--page-max);margin-inline:auto;box-sizing:border-box}
+body>main,body>main.all-work-page{width:calc(100% - var(--page-gutter) - var(--page-gutter));max-width:var(--page-max);margin-inline:auto;padding-inline:0;box-sizing:border-box}
+.portfolio-home .intro-section,.portfolio-home .home-section{padding-inline:0}
+.portfolio-home .contact-paper{margin-inline:0}
+.lab-page .lab-intro{padding-inline:0}
+.lab-page .lab-collection{margin-inline:0}
+main>.site-footer{width:100%;box-sizing:border-box}
+main .stack,main .tpl-layout,main .section-head{min-width:0;max-width:100%}
+@media(min-width:701px){
+ .all-work-page .selected-projects{grid-template-columns:minmax(220px,.82fr) minmax(0,1.65fr);gap:clamp(24px,3vw,54px)}
+ .all-work-page .selected-project-grid{width:100%;max-width:none}
+}
+@media(max-width:1000px){:root{--page-gutter:24px}}
+@media(max-width:860px){
+ :root{--page-gutter:22px}
+ .topnav .nav-cta{min-width:0}
+ main .tpl-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ :root{--page-gutter:20px}
+ .selected-projects{grid-template-columns:minmax(0,1fr)}
+ .all-work-page .selected-projects{height:auto;min-height:0}
+}
+@media(max-width:480px){:root{--page-gutter:16px}}
+@media(max-width:360px){:root{--page-gutter:12px}}
+
+/* Prevent intrinsic grid content and portrait decoration widening Home. */
+.portfolio-home{min-width:0;overflow-x:clip}
+.portfolio-home .intro-section{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.portfolio-home .selected-projects{grid-template-columns:minmax(0,.82fr) minmax(0,1.65fr)}
+.portfolio-home .designer-summary{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.portfolio-home .intro-section>*,.portfolio-home .selected-projects>*,.portfolio-home .designer-summary>*{min-width:0;max-width:100%}
+@media(max-width:700px){.portfolio-home .selected-projects{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.portfolio-home .intro-section,.portfolio-home .designer-summary{grid-template-columns:minmax(0,1fr)}}
+
+/* Repeating skill tracks must never contribute their intrinsic width to a page. */
+.home-skill-strip,.skill-marquee-section{contain:inline-size;min-width:0;max-width:100%}
+.skill-marquee{width:100%;min-width:0;max-width:100%;overflow:hidden;contain:inline-size layout paint}
+body>main.portfolio-home{width:calc(100% - var(--page-gutter) - var(--page-gutter));max-width:var(--page-max);margin-inline:auto;box-sizing:border-box}
+.portfolio-home>section{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.portfolio-home .home-recognition{grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr)}
+.portfolio-home .recognition-items,.portfolio-home .home-lab-preview>div{min-width:0}
+@media(max-width:860px){.portfolio-home .home-recognition{grid-template-columns:minmax(0,1fr)}}
+
+/* One shared wide canvas for Home and every main portfolio page. */
+body>main,body>main.all-work-page,body>main.portfolio-home{
+ width:calc(100% - var(--page-gutter) - var(--page-gutter));
+ max-width:var(--page-max);margin-inline:auto;padding-inline:0;
+}
+body>.topnav .topnav-inner{max-width:var(--page-max);width:100%}
+.all-work-page .selected-projects,.all-work-page .projects-display,.all-work-page .selected-project-grid{max-width:none}

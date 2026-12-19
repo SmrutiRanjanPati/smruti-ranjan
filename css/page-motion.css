@@ -1,0 +1,6 @@
+/* One motion owner. Keep the fixed navigation outside all page animation. */
+@view-transition{navigation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+.reveal,.reveal.in{opacity:1;transform:none;transition:none}
+/* Touch scrolling and fixed bars remain native, with no scroll interpolation. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

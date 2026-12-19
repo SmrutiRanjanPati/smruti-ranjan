@@ -1,0 +1,15 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "../css/style.css";
+import "../css/pages.css";
+import "../css/editorial.css";
+import "../css/project-cards.css";
+import "../css/layout.css";
+import "../css/typography.css";
+import "../css/page-motion.css";
+import "./space.css";
+import "./react.css";
+import "./styles/navigation.css";
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+createRoot(document.getElementById("root")).render(<App />);

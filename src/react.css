@@ -1,0 +1,120 @@
+/* Preserve the original body-child geometry under React's single mount point. */
+#root {
+  display: contents;
+}
+.route-focus-target {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+#root > .topnav {
+  padding-inline: var(--page-gutter);
+}
+#root > .topnav .topnav-inner {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+#root > main {
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: 0;
+  box-sizing: border-box;
+}
+#root > main.space-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 48px 24px;
+}
+.svg-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.tabbar.drag-tabs .tab-pill .tab-item > .svg-icon {
+  width: 18px;
+  height: 22px;
+}
+.tab-more > .svg-icon {
+  width: 18px;
+  height: 22px;
+}
+.mi-ico .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+.mini-topbar b .svg-icon {
+  margin-right: 2px;
+  vertical-align: baseline;
+}
+.hero-sketch > .svg-icon {
+  width: 100%;
+  height: 100%;
+}
+.hero-slide-controls button .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+.palette-list li.active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.palette-foot .svg-icon {
+  vertical-align: middle;
+}
+.not-found-page #root > .space-card {
+  color: #f5f8f4;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #root > main.space-card {
+    padding: 34px 20px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #root > main.space-card {
+    padding: 25px 20px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  #root > main.space-card {
+    padding: 28px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The full rail is a drag surface in laptop responsive views, too. */
+.tabbar.drag-tabs .tab-pill {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tabbar.drag-tabs .tab-pill .tab-item {
+  cursor: grab;
+}
+.tabbar.drag-tabs .tab-pill .tab-item > * {
+  pointer-events: none;
+}
+.tabbar.drag-tabs.is-scrubbing .tab-pill,
+.tabbar.drag-tabs.is-scrubbing .tab-pill .tab-item {
+  cursor: grabbing;
+}
+.tabbar.drag-tabs .tab-pill svg {
+  -webkit-user-drag: none;
+}
+/* Contact already contains the full contact actions; keep its footer concise. */
+.connect-page .footer-actions {
+  display: none;
+}

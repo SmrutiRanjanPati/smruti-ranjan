@@ -1,0 +1,16 @@
+/* Single source of truth for typography across the portfolio, including 404. */
+:root{
+  --font-heading:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-handwriting:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --font-display:var(--font-heading);
+}
+body{font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-heading)}
+button,input,select{font-family:var(--font-body)}
+.handwritten,.portrait-label,.paper-note,.explore-note,.hero-art-note,
+.achievement-scribble,.about-polaroid figcaption,.about-sticky,
+.about-story-note,.approach-signature,.work-mascot-note,.space-note,.lost-message{
+  font-family:var(--font-handwriting);
+}
